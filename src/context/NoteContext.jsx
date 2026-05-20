@@ -12,6 +12,7 @@ const NoteContextProvider = (props) => {
     const [theme, setTheme] = useState(localStorage.getItem('theme') || 'dark')
     const [submitState, setSubmitState] = useState('create')
     const [editIndex, setEditIndex] = useState(null)
+    const [cnt, setcnt] = useState(0)
 
     const createNote=(e)=>{
       if (e && e.preventDefault) e.preventDefault();
@@ -79,6 +80,9 @@ const NoteContextProvider = (props) => {
             document.documentElement.removeAttribute('data-theme')
         }
         localStorage.setItem('theme', theme)
+
+        setcnt((prev) => prev + 1)
+        if(cnt === 0) return;
 
         toast(theme=== 'light' ? '🔆 Bright mode activated!' : '🌙 Dark mode activated!', {
         position: "top-right",
